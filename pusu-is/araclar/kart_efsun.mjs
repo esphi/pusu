@@ -4,7 +4,7 @@ import fs from "fs";
 import { ac } from "./yerel_tarayici.mjs";
 const IS = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1")), "..");
 const KART = path.join(IS, "..", "kart");
-const L = [["akm", "e_kemikejder"], ["uzun", "e_olummelegi"], ["kartal", "e_cehennem"], ["m4", "e_kraken"], ["hizli", "e_ruhfeneri"], ["mp5", "e_buzcadisi"], ["xm1014", "e_anka"], ["mac10", "e_yildizbuyu"], ["sg553", "e_ruhejder"]];
+const L = [["akm", "e_kemikejder"], ["uzun", "e_olummelegi"], ["kartal", "e_cehennem"], ["m4", "e_kraken"], ["hizli", "e_ruhfeneri"], ["mp5", "e_buzcadisi"], ["xm1014", "e_anka"], ["mac10", "e_yildizbuyu"], ["sg553", "e_ruhejder"], ["akm", "kg_akm"], ["m4", "kg_m4"], ["hizli", "kg_glock"]];
 const { tarayici, sayfa } = await ac(path.join(IS, ".."), { genislik: 1280, yukseklik: 720 });
 const log = [];
 sayfa.on("pageerror", (e) => log.push("pageerror " + e.message));
