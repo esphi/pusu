@@ -1,0 +1,4 @@
+/* Serbest Şehir menü kartı (vur_yama.py ekler) */
+#menu .amSehir{width:100%;margin-top:10px;position:relative;background:linear-gradient(100deg,rgba(255,170,40,.16),rgba(255,60,90,.10) 55%,rgba(40,140,255,.12));border-color:rgba(255,190,90,.45)}
+#menu .amSehir:hover{border-color:rgba(255,200,110,.85)}
+#menu .amSehir em{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:800 11px/1 inherit;letter-spacing:.12em;padding:5px 8px;border-radius:5px;background:#ffb43a;color:#1a1208;font-style:normal}

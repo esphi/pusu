@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PUSU — Serbest Şehir</title><meta name="robots" content="noindex"><link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="sehir/sehir.css?v=1">
+<script type="importmap">{"imports":{"three":"./sehir/lib/three.module.min.js","three/addons/":"./sehir/lib/addons/"}}</script>
+</head><body>
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+  <div id="nis"><i></i><i></i><i></i><i></i><b></b></div>
+  <div id="isab"></div>
+  <div id="sag"><div id="yildiz"></div><div id="para">₺0</div></div>
+  <div id="sol"><canvas id="harita" width="360" height="360"></canvas>
+    <div class="bar can"><i id="canC"></i></div><div class="bar zirh"><i id="zirhC"></i></div></div>
+  <div id="silah"><b id="silAd"></b><span><em id="mer">0</em><small id="yed">0</small></span></div>
+  <div id="hiz" hidden><em>0</em><small>km/s</small><div><i></i></div></div>
+  <div id="ipucu"></div>
+  <div id="bildirim"></div>
+  <div id="hasar"></div>
+  <div id="perde"><h1></h1><p></p></div>
+</div>
+<div id="yukle"><div class="logo">PUSU <span>Serbest Şehir</span></div><div class="bar"><i></i></div><p>Yükleniyor</p></div>
+<div id="giris" hidden>
+  <div class="kart">
+    <h1>SERBEST ŞEHİR</h1><p class="alt">Küçük bir açık dünya. Kuralları sen bozarsın, polis seni bulur.</p>
+    <div class="tuslar">
+      <div><kbd>W A S D</kbd><span>Yürü / sür</span></div><div><kbd>Shift</kbd><span>Koş</span></div>
+      <div><kbd>Fare</kbd><span>Bak / nişan</span></div><div><kbd>Sol tık</kbd><span>Ateş</span></div>
+      <div><kbd>Sağ tık</kbd><span>Nişan al</span></div><div><kbd>E</kbd><span>Araca bin / in (çal)</span></div>
+      <div><kbd>Boşluk</kbd><span>Zıpla / el freni</span></div><div><kbd>R</kbd><span>Şarjör</span></div>
+      <div><kbd>1 2 3 4</kbd><span>Yumruk / Glock / AK-47 / Pompalı</span></div><div><kbd>H</kbd><span>Korna</span></div>
+      <div><kbd>Esc</kbd><span>Duraklat</span></div><div><kbd>C</kbd><span>Kamera (araçta)</span></div>
+    </div>
+    <button id="basla">ŞEHRE GİR</button>
+    <a href="index.html" class="geri">← Ana menü</a>
+  </div>
+</div>
+<div id="dur" hidden><div class="kart"><h1>DURAKLATILDI</h1><button id="devam">Devam</button><button id="yeniden">Yeniden doğ</button><a href="index.html" class="geri">Ana menüye dön</a>
+  <label class="ayar">Fare hassasiyeti <input id="hass" type="range" min="0.3" max="3" step="0.05" value="1"></label>
+  <label class="ayar">Ses <input id="sesA" type="range" min="0" max="1" step="0.05" value="0.8"></label>
+  <label class="ayar">Gölgeler <input id="golge" type="checkbox" checked></label></div></div>
+<script src="sehir/vur_ek.js?v=1"></script>
+<script type="module" src="sehir/sehir.js?v=1"></script>
+</body></html>
