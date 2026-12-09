@@ -83,7 +83,9 @@ def oyun(s):
     RT = ad(s, rf'sondu\(\w\)\{{({N})\.cal\("cam"', "rt")
     s = bir(s, r'(olum:\{ad:"Serbest",ac:"[^"]*",hedef:40,raund:600,alis:0\})\}', r"\1,...PUSU_MODLAR}", "mod tablosu (istemci)")
     s = bir(s, r'(olum:\["depo","[^"]*","[^"]*"\])\}', r"\1,...PUSU_ZK}", "lobi kartları")
-    bag = f"{{A:{A},Oe:{OE},yl:{YL},en:{EN},ma:{MA},R:{R},A3:{A3},w3:{W3},ft:{FT},rt:{RT}}}"
+    FS = ad(s, rf"function ({N})\(a,e,t=0,i=0\)\{{let n=", "fs")
+    OA = ad(s, rf"\.ben\.env\[a\]\?\.kap,r=s\?\{{\.\.\.({N}),\.\.\.s\}}:\1", "oa")
+    bag = f"{{A:{A},Oe:{OE},yl:{YL},en:{EN},ma:{MA},R:{R},A3:{A3},w3:{W3},ft:{FT},rt:{RT},fs:{FS},oa:()=>{OA}}}"
     s = bir(s, rf"yaris\(a\)\{{{re.escape(YL)}\(", f"mx(a){{PUSU_MOD.mesaj(a,{bag})}},yaris(a){{{YL}(", "mx işleyicisi")
     s = bir(s, rf"n\.takim===({N})\(\)\)continue;", r"n.takim===\1()&&!PUSU_MOD.ff())continue;", "isabet süzgeci")
     # herkesin aynı takımda göründüğü modlarda (Hain Var, Son Kalan) mini harita ve isim etiketi yeri ele vermesin

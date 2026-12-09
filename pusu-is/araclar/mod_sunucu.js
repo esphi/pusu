@@ -44,6 +44,12 @@ var PUSU_MS = (() => {
       p.env[w] = { s: s ?? f.sarjor, y: y ?? f.yedek, ...(kap ? { kap } : {}) };
     }
   };
+  // Kumarhane / Kurban Değişimi: sıradaki silah+skin önceden seçilir ve istemcilere bildirilir;
+  // skin modelleri (2-3 MB) raund boyunca arka planda iner, raund başında silah anında skinli gelir.
+  const sec1 = () => { const w = rnd(B.Va); return [w, skinli(w)]; };
+  const onYukle = (o, L) => L.length && yay(o, { onyukle: L.map((p) => [p.id, ...o.mx.sira[p.id]]) });
+  const siraKur = (o) => { const S = o.mx; S.sira = {}; for (const p of herkes(o)) S.sira[p.id] = sec1(); onYukle(o, herkes(o)); };
+  const siradan = (o, p) => { const S = o.mx, x = S.sira?.[p.id]; S.sira && delete S.sira[p.id]; return x || sec1(); };
   const nokta = (o) => [...(o.h.serbest || []), ...(o.h.dogma?.k || []), ...(o.h.dogma?.m || [])];
   const dagit = (o, p) => {
     let en = null, eb = -1;
@@ -153,6 +159,7 @@ var PUSU_MS = (() => {
       if (!PUSU_MODLAR[m]) return;
       for (const p of herkes(o)) ((p.asil = p.takim), (p.mxHiz = 1), (p.mxYc = 1), (p.mxCan = 100), (p.hain = 0), (p.brW = 0));
       if (FF[m]) for (const p of herkes(o)) p.takim = "k";
+      if (m === "kumar" || m === "degis") siraKur(o);
     },
     katil(o, p) {
       const S = o.mx;
@@ -243,7 +250,7 @@ var PUSU_MS = (() => {
       }
       if (m === "patates") S.pat = { id: 0, yeni: n + (d.alis || 0) + 1, bit: 0, t: 0 };
       if (m === "bayrak") bayrakL(o);
-      if (m === "kumar") o.lobi();
+      if (m === "kumar") (o.lobi(), siraKur(o));
       bildir(o);
       // roller + başlık
       const R = (p, r) => rol(p, r);
@@ -290,8 +297,7 @@ var PUSU_MS = (() => {
       const zr = (z, k) => ((p.zirh = z), (p.kask = k));
       switch (m) {
         case "kumar": {
-          const w = rnd(B.Va);
-          kur(p, [[w, skinli(w)]]); zr(100, 1); p.bomb = {};
+          kur(p, [siradan(o, p)]); zr(100, 1); p.bomb = {};
           B.Yt?.length && (p.ajan = rnd(B.Yt));
           break;
         }
@@ -303,7 +309,7 @@ var PUSU_MS = (() => {
           if (K.includes("dev")) p.mxCan = 200;
           break;
         }
-        case "degis": { const w = rnd(B.Va); kur(p, [[w, skinli(w)]]); break; }
+        case "degis": { kur(p, [siradan(o, p)]); S.sira && ((S.sira[p.id] = sec1()), onYukle(o, [p])); break; }
         case "tekmermi": kur(p, [["kartal", null, 1, 0]]); p.bomb = {}; zr(0, 0); break;
         case "ay": kur(p, [["uzun", skinli("uzun")]]); p.bomb = {}; p.mxYc = 0.32; break;
         case "avci":
@@ -493,11 +499,12 @@ var PUSU_MS = (() => {
           if (n > S.degT) {
             S.degT = n + 25;
             for (const p of canlilar(o)) {
-              const w = rnd(B.Va), kap = skinli(w);
+              const [w, kap] = siradan(o, p);
               kur(p, [[w, kap]]);
               p.silah = w; p.sarjBit = 0; p.sonDegis = n;
               o.silYay(p, w); o.kendi(p);
             }
+            siraKur(o);
             banner(o, "SİLAHLAR DEĞİŞTİ!", "Elindekiyle savaş", 1.6);
           } else if (!S.degU && S.degT - n < 5) ((S.degU = 1), yay(o, { en: "5 saniye sonra silahlar değişiyor" }));
           if (S.degT - n > 6) S.degU = 0;

@@ -248,6 +248,16 @@ var PUSU_MOD = (() => {
   };
 
   return {
+    // sıradaki skinli silahları arka planda indir + hazırla (kendi silahım öncelikli)
+    onYukle(L) {
+      const A = K.A, ben = [], diger = [];
+      for (const [id, w, kap] of L) {
+        if (!kap || !w) continue;
+        if (id === A.id) ben.push([w, { ...(K.oa() || {}), ...kap }]);
+        else { const q = A.o?.get?.(id); q && diger.push([w, { ...(q.kap || {}), ...kap }]); }
+      }
+      try { for (const [w, k] of diger) K.fs(w, k, 0); for (const [w, k] of ben) K.fs(w, k, 1, 1); } catch {}
+    },
     mesaj(a, bag) {
       K = bag;
       dongu.on || ((dongu.on = 1), requestAnimationFrame(dongu));
@@ -256,6 +266,7 @@ var PUSU_MOD = (() => {
       if ("rol" in a) ((S.rol = a.rol), (S.rolBit = a.rol?.bit ? sn() + a.rol.bit : 0));
       if (a.ben) ((S.hiz = a.ben.hiz || 1), (S.yc = a.ben.yc || 1));
       a.isaret && (S.isaret = a.isaret);
+      if (a.onyukle && K.fs) PUSU_MOD.onYukle(a.onyukle);
       a.ozel && (S.ozel = a.ozel);
       a.esya && (S.esya = a.esya);
       a.bolge && (S.bolge = a.bolge);
