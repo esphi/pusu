@@ -1,4 +1,4 @@
-"""Efsun koleksiyonu (2026-12-09): 9 fantastik destan model skini + Efsun Kasası + her birine özel bitiriş.
+"""Efsun koleksiyonu (2026-12-09): 11 fantastik destan model skini + Efsun Kasası + her birine özel bitiriş.
 Modeller model/<taban>_<ad>.glb (araclar/skin_hazirla.mjs), önizlemeler doku/kap2/e_*.webp (araclar/skin_kapak.mjs),
 bitirişler pusu-is/bitiris/efsun_bitiris.js (PUSU_EBIT / PUSU_EBIT_OC). İşaret /*PUSU_EFSUN*/.
 esphi'nin Atölye'yi kaynağa taşıdığı derleme (62d153c) üstüne yazıldı: anahtar noktalar Atölye kayıtlarından bulunur.
@@ -22,6 +22,8 @@ SKIN = {
     "e_anka": ("Anka", "xm1014", "xm1014_anka", "Altın ve kızıl alev tüyleri", 80),
     "e_yildizbuyu": ("Yıldız Büyüsü", "mac10", "mac10_yildizbuyu", "Nebula mine, altın takımyıldız", 81),
     "e_ruhejder": ("Ruh Ejderi", "sg553", "sg553_ruhejder", "Yeşim ejder, inci, doğu bulutu", 82),
+    "e_lavejder": ("Lav Ejderi", "akm", "akm_lavejder", "Erimiş altın, lav ejderi", 86),
+    "e_zombi": ("Zombi", "akm", "akm_zombi", "Çürük sargı, biyolojik tehlike", 87),
 }
 # leş simgeleri (Hn) — ef: (ad, renk, renk2, alev, svg)
 EF = {
@@ -34,6 +36,8 @@ EF = {
     80: ("anka", "#ffb030", "#fff0a0", "#ff4a10", '<path d="M32 60c-4-10-4-18 0-24-10 4-22 2-28-6 10 0 18-2 24-8C22 16 22 8 28 4c0 8 2 12 4 14 2-2 4-6 4-14 6 4 6 12 0 18 6 6 14 8 24 8-6 8-18 10-28 6 4 6 4 14 0 24z"/>'),
     81: ("yildizbuyu", "#b08aff", "#ffd27a", "#8a6aff", '<path d="M40 6a24 24 0 1 0 18 34A20 20 0 1 1 40 6zM46 14l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>'),
     82: ("ruhejder", "#5ad8a8", "#e8fff8", "#1aa878", '<path d="M50 10c-6-2-12 0-14 6-6-4-14-2-16 4 4 0 6 2 6 6-8 2-14 10-12 20 4-6 10-8 16-6-2 6 0 12 6 16 0-6 4-10 10-10 8 0 14-8 12-16-2 4-6 6-10 4 6-4 8-12 2-24zM40 20a2 2 0 1 0 4 0 2 2 0 0 0-4 0z"/>'),
+    86: ("lavejder", "#ff7a20", "#ffd060", "#ff3a08", '<path d="M50 10c-6-2-12 0-14 6-6-4-14-2-16 4 4 0 6 2 6 6-8 2-14 10-12 20 4-6 10-8 16-6-2 6 0 12 6 16 0-6 4-10 10-10 8 0 14-8 12-16-2 4-6 6-10 4 6-4 8-12 2-24z"/>'),
+    87: ("zombi", "#8aff3a", "#e8ffc8", "#4a8a1a", '<path d="M32 4a26 26 0 1 0 0 52 26 26 0 0 0 0-52zm-10 18a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm20 0a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM20 42h24v6l-4-3-4 3-4-3-4 3-4-3-4 3z"/>'),
 }
 KASA_EK = ["ceviz", "w_koz", "kizilhat", "w_zehir", "cizgi", "sam", "w_usak", "w_volkan", "y_kaplan2", "y_kizilelma", "y_devre2", "y_rontgen"]
 
@@ -113,7 +117,7 @@ def main():
     yard = tek(r'atolye:\{ad:"At\\xF6lye Kasas.{0,500}?L:([\w$]+)\(\[', so, "kasa listesi yardımcısı").group(1)
     liste = ",".join(f'"{k}"' for k in KASA_EK + list(SKIN))
     kasa = (f'efsun:{{ad:"{js("Efsun Kasası")}",fiyat:700,desen:"d_yildiz",'
-            f'ac:"{js("Masallardan çıkıp gelen dokuz destan: ejderin kemiği, meleğin tırpanı, krakenin kolu, ankanın tüyü.")}",'
+            f'ac:"{js("Masallardan çıkıp gelen on bir destan: ejderin kemiği, meleğin tırpanı, krakenin kolu, ankanın tüyü.")}",'
             f'oran:{{seckin:46,usta:32,efsane:14,destan:8}},L:{yard}([{liste}])}},')
     so = so[: g.start()] + kasa + so[g.start():]
     yn = tek(r'\["Silah kasalar\\u0131",\["atolye",', so, "kasa sayfası grubu")

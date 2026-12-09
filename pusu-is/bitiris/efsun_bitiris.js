@@ -12,6 +12,8 @@ var PUSU_EBIT_OC = {
   f_anka: { ad: "Küllerinden doğuş", r: ["#ff5a10", "#ffd040", "#7a1a10"], y: 2, tema: "ates", s: "f_anka" },
   f_yildizbuyu: { ad: "Süpernova", r: ["#ffd27a", "#b08aff", "#06051a"], y: 10, tema: "isik", s: "f_yildizbuyu" },
   f_ruhejder: { ad: "Ejderin yükselişi", r: ["#5ad8a8", "#e8fff8", "#03120e"], y: 1, tema: "su", s: "f_ruhejder" },
+  f_lavejder: { ad: "Lav ejderi", r: ["#ff7a20", "#ffd060", "#120404"], y: 2, tema: "ates", s: "f_lavejder" },
+  f_zombi: { ad: "Salgın", r: ["#7ac82a", "#3a4a1a", "#0a0c04"], y: 11, tema: "karanlik", s: "f_zombi" },
 };
 
 var PUSU_EBIT = (C) => {
@@ -170,6 +172,75 @@ var PUSU_EBIT = (C) => {
   const billboard = (m0) => { m0.quaternion.copy(a.sh.k.quaternion); return m0; };
   const yay = (R0, kal, renk, op) => { const m0 = ag(new T.RingGeometry(R0 - kal, R0, 64, 1, 0, 0.01), isk(renk, op)); m0.rotation.x = -PI / 2; return m0; };
 
+  // ejder sahnesi (Ruh Ejderi / Lav Ejderi): R = renkler + vuruş eki
+  const EJ_RUH = { d: ["#5ad8a8", "rgba(2,22,18,.94)", "#d8fff0"], pul: "#3aa882", pulE: "#0c4a36", pulI: 0.5, karin: "#e8f0c8", yz: "#9affd8", inci: "#e8fff8", p: ["#d8fff0", "#5ad8a8"], ses: "cam", get parca() { return u.kris; } };
+  const EJ_LAV = { d: ["#ff4a0a", "rgba(20,4,2,.94)", "#ffb030"], pul: "#1a0604", pulE: "#ff3a08", pulI: 0.45, karin: "#ffb040", yz: "#ffd060", inci: "#fff0a0", p: ["#ffd060", "#ff5a10"], ses: "patla", get parca() { return u.kup; },
+    vur() { EJ_LAV._s = atesSutun(0.8, ["#fff0a0", "#ff4a08"]); EJ_LAV._t = null; }, her(t) { if (!EJ_LAV._s) return; EJ_LAV._t ??= t; const q = t - EJ_LAV._t; EJ_LAV._s(t, 4 * eo(Math.min(1, q * 4)) * (1 - 0.5 * F(q, 0.9, 1.3)), 1 - F(q, 1.0, 1.5)); if (Math.random() < 0.7) kor(s.x + g(0.6), o + A(2), s.z + g(0.6), "#ffb030"); } };
+  const ejderSahne = (R) => {
+      R._s = null; R._t = null;
+      const disk = zeminDisk(catlakT(R.d[0], R.d[1], R.d[2]), 2.3);
+      const SG = 80, ARA = 0.075, kure = new T.SphereGeometry(1, 14, 10);
+      const pulM = std(R.pul, { roughness: 0.22, metalness: 0.15, emissive: R.pulE, emissiveIntensity: R.pulI }), karinM = std(R.karin, { roughness: 0.55, metalness: 0 });
+      const gov = U(new T.InstancedMesh(kure, pulM, SG)), karin = U(new T.InstancedMesh(kure, karinM, SG)), yz = U(new T.InstancedMesh(new T.ConeGeometry(1, 1, 4), isk(R.yz, 0.85), SG));
+      for (const q of [gov, karin, yz]) q.frustumCulled = false;
+      const bas = new T.Group(); U(bas);
+      const kafa = new T.Mesh(new T.SphereGeometry(1, 16, 12), pulM); kafa.scale.set(0.26, 0.2, 0.44); bas.add(kafa);
+      const cene = new T.Mesh(new T.SphereGeometry(1, 12, 8), karinM); cene.scale.set(0.2, 0.08, 0.36); cene.position.set(0, -0.14, 0.12); bas.add(cene);
+      for (const sx of [-1, 1]) {
+        const boynuz = new T.Mesh(new T.ConeGeometry(0.045, 0.5, 6), karinM); boynuz.position.set(sx * 0.13, 0.2, -0.28); boynuz.rotation.set(-1.0, 0, sx * -0.25); bas.add(boynuz);
+        const goz = new T.Mesh(new T.SphereGeometry(0.045, 8, 6), isk("#ffd84a", 1)); goz.position.set(sx * 0.17, 0.07, 0.18); bas.add(goz);
+        const biyik = new T.Mesh(new T.CylinderGeometry(0.012, 0.004, 0.7, 5), isk(R.yz, 0.9)); biyik.position.set(sx * 0.2, -0.08, 0.38); biyik.rotation.set(1.2, 0, sx * 0.6); bas.add(biyik);
+      }
+      const inci = isikPano(parilti(), 0.9, R.inci); inci.visible = false;
+      const tepe = w(s.x, o + 4.4, s.z);
+      const H = (tau) => {
+        if (tau <= 0) return w(s.x + 1.4, o - 0.6, s.z);
+        if (tau < 1.3) { const u0 = tau / 1.3, an = u0 * 2.2 * TAU, rr = 1.45 - 0.35 * u0; return w(s.x + Math.cos(an) * rr, o - 0.6 + u0 * 3.1, s.z + Math.sin(an) * rr); }
+        if (tau < 1.75) { const P0 = H(1.2999); return P0.lerp(tepe, eo((tau - 1.3) / 0.45)); }
+        return w(s.x, tepe.y - ez(Math.min(1, (tau - 1.75) / 0.45)) * 7.5 - Math.max(0, tau - 2.2) * 18, s.z);
+      };
+      // yolu sık örnekle, yay uzunluğuyla diz: gövde hızdan bağımsız kesintisiz kalır
+      const T0 = -0.35, DT = 0.0025, YP = [], YL = [0];
+      for (let tau = T0; tau <= 3.2; tau += DT) YP.push(H(tau));
+      for (let i = 1; i < YP.length; i++) YL.push(YL[i - 1] + YP[i].distanceTo(YP[i - 1]));
+      const uzun = (tau) => { const f0 = Math.min(YP.length - 1.001, Math.max(0, (tau - T0) / DT)), i = Math.floor(f0); return YL[i] + (YL[i + 1] - YL[i]) * (f0 - i); };
+      const nokta = (L) => { if (L <= 0) return YP[0].clone(); let lo = 0, hi = YL.length - 1; while (hi - lo > 1) { const md = (lo + hi) >> 1; if (YL[md] < L) lo = md; else hi = md; } const f0 = (L - YL[lo]) / Math.max(1e-6, YL[hi] - YL[lo]); return YP[lo].clone().lerp(YP[hi], Math.min(1, f0)); };
+      const m4 = new T.Matrix4(), qt = new T.Quaternion(), sc = w(), ilk = w(0, 1, 0), ileriZ = w(0, 0, 1);
+      let vurdu = false;
+      d.guncelle = (t) => {
+        disk.scale.setScalar(Math.max(0.001, eo(F(t, 0, 0.45)))); disk.rotation.y = t * 0.25; disk.material.opacity = 1 - F(t, 3.0, 3.6);
+        t > 0.1 && Y(0, () => { p("bsal0", 0.8, 0.55); for (let i = 0; i < 50; i++) { const an = A(TAU); $(s.x + Math.cos(an) * 1.3, o + 0.05, s.z + Math.sin(an) * 1.3, { vx: Math.cos(an) * A(1.5), vy: A(5, 2), vz: Math.sin(an) * A(1.5), yc: 9, c: k(i % 2 ? R.p[0] : R.p[1]), s0: A(0.07, 0.03), s1: 0.02, o: A(0.9, 0.4), isi: 2 }); } });
+        const th = t * 1.05 - 0.15, buyu = eo(F(t, 0.1, 0.5));
+        for (let q = 0; q < SG; q++) {
+          const L0 = uzun(th) - q * ARA, P = nokta(L0), Q0 = nokta(L0 + 0.03), u0 = q / SG;
+          P.x += Math.sin(q * 0.35 - t * 7) * 0.04; P.y += Math.cos(q * 0.35 - t * 7) * 0.04;
+          const rd = L0 <= 0.02 || P.y < o - 0.12 ? 0 : 0.2 * (1 - u0 * 0.82) * buyu * (1 + 0.06 * Math.sin(q * 1.3 + t * 9));
+          const yon = Q0.sub(P); if (yon.lengthSq() < 1e-8) yon.set(0, 1, 0); yon.normalize();
+          qt.setFromUnitVectors(ilk, yon);
+          gov.setMatrixAt(q, m4.compose(P, qt, sc.set(rd, rd * 1.9, rd)));
+          const ic = w(s.x - P.x, 0, s.z - P.z); if (ic.lengthSq() < 1e-6) ic.set(1, 0, 0); ic.normalize().multiplyScalar(rd * 0.55);
+          karin.setMatrixAt(q, m4.compose(P.clone().add(ic), qt, sc.set(rd * 0.62, rd * 1.2, rd * 0.62)));
+          yz.setMatrixAt(q, m4.compose(P.clone().addScaledVector(ic, -1.5).add(w(0, rd * 0.4, 0)), qt, sc.set(q % 3 ? 0 : rd * 0.3, rd * 1.1, rd * 0.3)));
+        }
+        gov.instanceMatrix.needsUpdate = karin.instanceMatrix.needsUpdate = yz.instanceMatrix.needsUpdate = true;
+        const BP = nokta(uzun(th)), BY = nokta(uzun(th) + 0.03).sub(BP); if (BY.lengthSq() < 1e-8) BY.set(0, 1, 0);
+        bas.position.copy(BP); bas.quaternion.setFromUnitVectors(ileriZ, BY.normalize()); bas.scale.setScalar(Math.max(0.001, buyu * 1.5)); bas.visible = th > 0 && BP.y > o - 0.1;
+        if (bas.visible && Math.random() < 0.7) $(BP.x + g(0.2), BP.y + g(0.2), BP.z + g(0.2), { vx: g(0.5), vy: g(0.5), vz: g(0.5), yc: 2, c: k(R.p[0]), s0: A(0.07, 0.03), s1: 0.01, o: A(0.6, 0.3), isi: 6 });
+        // tepede kükreme + inci
+        const ik = F(t, 1.45, 1.7) * (1 - F(t, 1.95, 2.1)); inci.visible = ik > 0.01;
+        if (inci.visible) { inci.position.copy(tepe).add(w(0, 0.7, 0)); billboard(inci); inci.scale.setScalar(0.4 + ik * 1.3); }
+        t > 1.5 && Y(1, () => { p("bsal0", 1, 0.35); sars(0.35); m(R.p[1], 16); halka(0.9, R.yz, 0.35); });
+        // kurban yeşime döner
+        _.uT.value = F(t, 1.0, 1.85);
+        if (!vurdu && t > 1.8 && BP.y < r.y) {
+          vurdu = true; X(1); p(R.ses, 1, 0.7); p("patla", 0.7, 0.7); sars(0.7); m(R.yz, 30); halka(1.7, R.p[1], 0.5); R.vur?.();
+          O(R.parca, 80, { renk: k(R.p[1]) });
+          for (let i = 0; i < 160; i++) $(s.x + g(0.35), o + 0.1, s.z + g(0.35), { vx: g(1.6), vy: A(11, 4), vz: g(1.6), yc: 9.8, c: k(i % 3 ? R.p[0] : R.p[1]), s0: A(0.1, 0.04), s1: 0.02, o: A(1.3, 0.6), isi: 2 });
+        }
+        if (vurdu && t < 2.9 && Math.random() < 0.8) $(s.x + g(0.3), o + 0.1, s.z + g(0.3), { vx: g(0.8), vy: A(7, 3), vz: g(0.8), yc: 9.8, c: k(R.p[0]), s0: A(0.08, 0.03), s1: 0.02, o: A(0.9, 0.4), isi: 2 });
+        R.her?.(t); t > 3.8 && x();
+      };
+  };
   return {
     // ================= Efsun: fantastik destan bitirişleri
     // 1 · Ejder Kemiği — yerden dev kaburgalar fırlar, kurbanın üstüne kapanır, içi ateşle dolar, kül olur, kemikler çöker.
@@ -540,68 +611,46 @@ var PUSU_EBIT = (C) => {
     },
 
     // 9 · Ruh Ejderi — zemin yeşim su gölüne döner, yeşim ejder kurbanın çevresinde sarmal çizerek yükselir, tepede kükrer, yukarıdan kurbanın içinden dalar: kurban yeşime döner, parçalanır, su sütunu fışkırır.
-    f_ruhejder() {
-      const disk = zeminDisk(catlakT("#5ad8a8", "rgba(2,22,18,.94)", "#d8fff0"), 2.3);
-      const SG = 80, ARA = 0.075, kure = new T.SphereGeometry(1, 14, 10);
-      const pulM = std("#3aa882", { roughness: 0.22, metalness: 0.15, emissive: "#0c4a36", emissiveIntensity: 0.5 }), karinM = std("#e8f0c8", { roughness: 0.55, metalness: 0 });
-      const gov = U(new T.InstancedMesh(kure, pulM, SG)), karin = U(new T.InstancedMesh(kure, karinM, SG)), yz = U(new T.InstancedMesh(new T.ConeGeometry(1, 1, 4), isk("#9affd8", 0.85), SG));
-      for (const q of [gov, karin, yz]) q.frustumCulled = false;
-      const bas = new T.Group(); U(bas);
-      const kafa = new T.Mesh(new T.SphereGeometry(1, 16, 12), pulM); kafa.scale.set(0.26, 0.2, 0.44); bas.add(kafa);
-      const cene = new T.Mesh(new T.SphereGeometry(1, 12, 8), karinM); cene.scale.set(0.2, 0.08, 0.36); cene.position.set(0, -0.14, 0.12); bas.add(cene);
-      for (const sx of [-1, 1]) {
-        const boynuz = new T.Mesh(new T.ConeGeometry(0.045, 0.5, 6), karinM); boynuz.position.set(sx * 0.13, 0.2, -0.28); boynuz.rotation.set(-1.0, 0, sx * -0.25); bas.add(boynuz);
-        const goz = new T.Mesh(new T.SphereGeometry(0.045, 8, 6), isk("#ffd84a", 1)); goz.position.set(sx * 0.17, 0.07, 0.18); bas.add(goz);
-        const biyik = new T.Mesh(new T.CylinderGeometry(0.012, 0.004, 0.7, 5), isk("#bfffe8", 0.9)); biyik.position.set(sx * 0.2, -0.08, 0.38); biyik.rotation.set(1.2, 0, sx * 0.6); bas.add(biyik);
+    f_ruhejder() { ejderSahne(EJ_RUH); },
+    // Lav Ejderi — Ruh Ejderi'nin ateş hali: lav gölünden çıkan alev ejderi kurbanın içinden dalar, kurban kül olur, ateş sütunu yükselir.
+    f_lavejder() { ejderSahne(EJ_LAV); },
+
+    // Zombi — zemin zehirli yeşil balçığa döner, yerden çürük kollar fırlayıp kurbanı yakalar, kurban çürüyüp yeşil balçığa dağılır, kollar geri batar.
+    f_zombi() {
+      const disk = zeminDisk(catlakT("#6aff2a", "rgba(10,20,4,.95)", "#c8ff6a"), 2.2);
+      const etM = std("#6a7a52", { roughness: 0.9, metalness: 0, emissive: "#1a2a08", emissiveIntensity: 0.4 }), kanM = std("#3a1a10", { roughness: 0.8, metalness: 0 });
+      const KN = 9, kollar = [];
+      for (let i = 0; i < KN; i++) {
+        const G = new T.Group(); U(G);
+        const kol = new T.Mesh(new T.CylinderGeometry(0.055, 0.075, 0.9, 7).translate(0, 0.45, 0), etM); G.add(kol);
+        const el = new T.Mesh(new T.SphereGeometry(0.09, 8, 6), etM); el.scale.set(1, 1.2, 0.6); el.position.y = 0.95; G.add(el);
+        for (let q = 0; q < 4; q++) { const pm = new T.Mesh(new T.CylinderGeometry(0.014, 0.01, 0.14, 4).translate(0, 0.07, 0), q % 2 ? etM : kanM); pm.position.set(-0.05 + q * 0.033, 1.02, 0); pm.rotation.x = 0.4; G.add(pm); }
+        const an = (i / KN) * TAU + g(0.2), rr = A(0.75, 0.45);
+        kollar.push({ G, an, rr, gec: A(0.35), egim: A(0.5, 0.2) });
       }
-      const inci = isikPano(parilti(), 0.9, "#e8fff8"); inci.visible = false;
-      const tepe = w(s.x, o + 4.4, s.z);
-      const H = (tau) => {
-        if (tau <= 0) return w(s.x + 1.4, o - 0.6, s.z);
-        if (tau < 1.3) { const u0 = tau / 1.3, an = u0 * 2.2 * TAU, rr = 1.45 - 0.35 * u0; return w(s.x + Math.cos(an) * rr, o - 0.6 + u0 * 3.1, s.z + Math.sin(an) * rr); }
-        if (tau < 1.75) { const P0 = H(1.2999); return P0.lerp(tepe, eo((tau - 1.3) / 0.45)); }
-        return w(s.x, tepe.y - ez(Math.min(1, (tau - 1.75) / 0.45)) * 7.5 - Math.max(0, tau - 2.2) * 18, s.z);
-      };
-      // yolu sık örnekle, yay uzunluğuyla diz: gövde hızdan bağımsız kesintisiz kalır
-      const T0 = -0.35, DT = 0.0025, YP = [], YL = [0];
-      for (let tau = T0; tau <= 3.2; tau += DT) YP.push(H(tau));
-      for (let i = 1; i < YP.length; i++) YL.push(YL[i - 1] + YP[i].distanceTo(YP[i - 1]));
-      const uzun = (tau) => { const f0 = Math.min(YP.length - 1.001, Math.max(0, (tau - T0) / DT)), i = Math.floor(f0); return YL[i] + (YL[i + 1] - YL[i]) * (f0 - i); };
-      const nokta = (L) => { if (L <= 0) return YP[0].clone(); let lo = 0, hi = YL.length - 1; while (hi - lo > 1) { const md = (lo + hi) >> 1; if (YL[md] < L) lo = md; else hi = md; } const f0 = (L - YL[lo]) / Math.max(1e-6, YL[hi] - YL[lo]); return YP[lo].clone().lerp(YP[hi], Math.min(1, f0)); };
-      const m4 = new T.Matrix4(), qt = new T.Quaternion(), sc = w(), ilk = w(0, 1, 0), ileriZ = w(0, 0, 1);
-      let vurdu = false;
-      d.guncelle = (t) => {
-        disk.scale.setScalar(Math.max(0.001, eo(F(t, 0, 0.45)))); disk.rotation.y = t * 0.25; disk.material.opacity = 1 - F(t, 3.0, 3.6);
-        t > 0.1 && Y(0, () => { p("bsal0", 0.8, 0.55); for (let i = 0; i < 50; i++) { const an = A(TAU); $(s.x + Math.cos(an) * 1.3, o + 0.05, s.z + Math.sin(an) * 1.3, { vx: Math.cos(an) * A(1.5), vy: A(5, 2), vz: Math.sin(an) * A(1.5), yc: 9, c: k(i % 2 ? "#d8fff0" : "#5ad8a8"), s0: A(0.07, 0.03), s1: 0.02, o: A(0.9, 0.4), isi: 2 }); } });
-        const th = t * 1.05 - 0.15, buyu = eo(F(t, 0.1, 0.5));
-        for (let q = 0; q < SG; q++) {
-          const L0 = uzun(th) - q * ARA, P = nokta(L0), Q0 = nokta(L0 + 0.03), u0 = q / SG;
-          P.x += Math.sin(q * 0.35 - t * 7) * 0.04; P.y += Math.cos(q * 0.35 - t * 7) * 0.04;
-          const rd = L0 <= 0.02 || P.y < o - 0.12 ? 0 : 0.2 * (1 - u0 * 0.82) * buyu * (1 + 0.06 * Math.sin(q * 1.3 + t * 9));
-          const yon = Q0.sub(P); if (yon.lengthSq() < 1e-8) yon.set(0, 1, 0); yon.normalize();
-          qt.setFromUnitVectors(ilk, yon);
-          gov.setMatrixAt(q, m4.compose(P, qt, sc.set(rd, rd * 1.9, rd)));
-          const ic = w(s.x - P.x, 0, s.z - P.z); if (ic.lengthSq() < 1e-6) ic.set(1, 0, 0); ic.normalize().multiplyScalar(rd * 0.55);
-          karin.setMatrixAt(q, m4.compose(P.clone().add(ic), qt, sc.set(rd * 0.62, rd * 1.2, rd * 0.62)));
-          yz.setMatrixAt(q, m4.compose(P.clone().addScaledVector(ic, -1.5).add(w(0, rd * 0.4, 0)), qt, sc.set(q % 3 ? 0 : rd * 0.3, rd * 1.1, rd * 0.3)));
+      let bitti = false;
+      d.guncelle = (t, dt) => {
+        disk.scale.setScalar(Math.max(0.001, eo(F(t, 0, 0.4)))); disk.material.opacity = 1 - F(t, 3.0, 3.6);
+        t > 0.05 && Y(0, () => { p("et", 0.7, 0.5); toz([0.2, 0.35, 0.08], 10, 1.4); });
+        if (t < 2.8 && Math.random() < 0.5) le(s.x + g(1.5), o + 0.05, s.z + g(1.5), [0.25, 0.45, 0.1], { s0: 0.3, s1: 1.2, a: 0.35 });
+        for (const K of kollar) {
+          const cik = eo(F(t, 0.25 + K.gec, 0.7 + K.gec)) * (1 - ez(F(t, 2.4, 3.0))), tut = eo(F(t, 0.9, 1.25));
+          const x0 = s.x + Math.cos(K.an) * K.rr * (1 - tut * 0.45), z0 = s.z + Math.sin(K.an) * K.rr * (1 - tut * 0.45);
+          K.G.position.set(x0, o - 1.05 + cik * 1.05 + Math.sin(t * 9 + K.an) * 0.02, z0);
+          K.G.rotation.set(0, -K.an + PI / 2, 0); K.G.rotateX(-(K.egim + tut * 0.5));
+          K.G.scale.setScalar(1.45 + 0.2 * Math.sin(K.an * 3)); K.G.visible = cik > 0.01;
+          if (cik > 0.05 && cik < 0.9 && Math.random() < 0.3) $(x0, o + 0.05, z0, { vx: g(1), vy: A(2.5, 0.8), vz: g(1), yc: 9, c: k("#4a3a20"), s0: A(0.06, 0.03), s1: 0.02, o: A(0.6, 0.3), isi: 0 });
         }
-        gov.instanceMatrix.needsUpdate = karin.instanceMatrix.needsUpdate = yz.instanceMatrix.needsUpdate = true;
-        const BP = nokta(uzun(th)), BY = nokta(uzun(th) + 0.03).sub(BP); if (BY.lengthSq() < 1e-8) BY.set(0, 1, 0);
-        bas.position.copy(BP); bas.quaternion.setFromUnitVectors(ileriZ, BY.normalize()); bas.scale.setScalar(Math.max(0.001, buyu * 1.5)); bas.visible = th > 0 && BP.y > o - 0.1;
-        if (bas.visible && Math.random() < 0.7) $(BP.x + g(0.2), BP.y + g(0.2), BP.z + g(0.2), { vx: g(0.5), vy: g(0.5), vz: g(0.5), yc: 2, c: k("#bfffe8"), s0: A(0.07, 0.03), s1: 0.01, o: A(0.6, 0.3), isi: 6 });
-        // tepede kükreme + inci
-        const ik = F(t, 1.45, 1.7) * (1 - F(t, 1.95, 2.1)); inci.visible = ik > 0.01;
-        if (inci.visible) { inci.position.copy(tepe).add(w(0, 0.7, 0)); billboard(inci); inci.scale.setScalar(0.4 + ik * 1.3); }
-        t > 1.5 && Y(1, () => { p("bsal0", 1, 0.35); sars(0.35); m("#5ad8a8", 16); halka(0.9, "#9affd8", 0.35); });
-        // kurban yeşime döner
-        _.uT.value = F(t, 1.0, 1.85);
-        if (!vurdu && t > 1.8 && BP.y < r.y) {
-          vurdu = true; X(1); p("cam", 1, 0.7); p("patla", 0.7, 0.7); sars(0.7); m("#9affd8", 30); halka(1.7, "#5ad8a8", 0.5);
-          O(u.kris, 80, { renk: k("#5ad8a8") });
-          for (let i = 0; i < 160; i++) $(s.x + g(0.35), o + 0.1, s.z + g(0.35), { vx: g(1.6), vy: A(11, 4), vz: g(1.6), yc: 9.8, c: k(i % 3 ? "#e8fff8" : "#5ad8a8"), s0: A(0.1, 0.04), s1: 0.02, o: A(1.3, 0.6), isi: 2 });
+        t > 0.5 && Y(1, () => { p("et", 1, 0.6); sars(0.3); });
+        t > 1.2 && Y(2, () => { p("et", 1, 0.45); p("bsal0", 0.6, 0.4); sars(0.45); m("#6aff2a", 12); });
+        _.uT.value = F(t, 1.1, 2.0);
+        if (t > 1.3 && t < 2.2 && Math.random() < 0.7) $(r.x + g(0.3), r.y + g(0.6), r.z + g(0.3), { vx: g(0.6), vy: A(1.5, 0.3), vz: g(0.6), yc: 1, c: k(Math.random() < 0.5 ? "#8aff3a" : "#4a6a1a"), s0: A(0.07, 0.03), s1: 0.02, o: A(0.9, 0.4), isi: 3 });
+        if (!bitti && t > 2.05) {
+          bitti = true; X(1); p("et", 1, 0.7); p("patla", 0.5, 0.5); sars(0.5); halka(1.3, "#6aff2a", 0.45);
+          O(u.damla, 90, { renk: k("#5aa020") });
+          for (let i = 0; i < 90; i++) $(s.x + g(0.4), o + A(1.6, 0.2), s.z + g(0.4), { vx: g(3), vy: A(4, 0.5), vz: g(3), yc: 9.8, c: k(i % 3 ? "#7ac82a" : "#3a2a14"), s0: A(0.09, 0.04), s1: 0.03, o: A(1.1, 0.5), isi: 0 });
         }
-        if (vurdu && t < 2.9 && Math.random() < 0.8) $(s.x + g(0.3), o + 0.1, s.z + g(0.3), { vx: g(0.8), vy: A(7, 3), vz: g(0.8), yc: 9.8, c: k("#d8fff0"), s0: A(0.08, 0.03), s1: 0.02, o: A(0.9, 0.4), isi: 2 });
-        t > 3.8 && x();
+        t > 3.7 && x();
       };
     },
 

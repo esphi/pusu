@@ -16,7 +16,8 @@ SKIN = {
     "kg_m4": ("Dantel", "m4", "m4_kagit", "Oyma kâğıt, kirigami", 84),
     "kg_glock": ("Karalama", "hizli", "hizli_kagit", "Defter yaprağı, tükenmez kalem", 85),
 }
-BICAK = {"k_kagit": ("Kâğıt Turna", "b_karambit_kagit", "Beyaz origami, kırmızı turna")}
+BICAK = {"k_kagit": ("Kâğıt Turna", "b_karambit_kagit", "Beyaz origami, kırmızı turna", "Kağıt"),
+         "k_fare": ("Çayır Faresi", "b_karambit_fare", "Fare başlı kızıl kabza, doğu işlemesi", "Karambit")}  # k_fare: masaüstü Meshy "Rat Dagger"
 EF = {
     83: ("kgturna", "#f4efe4", "#c83a32", "#c83a32", '<path d="M4 34 30 30 22 8l14 22 24-4-22 10 4 18-10-14-12 12 4-16z"/>'),
     84: ("kgdantel", "#ffffff", "#bfe0ff", "#6a9ad8", '<path d="M32 6c4 8 4 14 0 20-4-6-4-12 0-20zM58 32c-8 4-14 4-20 0 6-4 12-4 20 0zM32 58c-4-8-4-14 0-20 4 6 4 12 0 20zM6 32c8-4 14-4 20 0-6 4-12 4-20 0zM32 28a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/>'),
@@ -61,7 +62,7 @@ def ortak(metin, ad):
     t = tek(r"(?<![\w$])a_yakut:\{ad:", metin, ad + " skin tablosu")
     son = kayit_sonu(metin, metin.index("{", t.start())) + 1
     kayit = "".join(f',{k}:{{ad:"{js(a)}",n:"destan",kol:"{js(KOL)}",alt:"{js(al)}",mdl:"{m}",ef:{ef},hafif:1,m:.5,p:.4,o:4,a:0}}' for k, (a, s, m, al, ef) in SKIN.items())
-    kayit += "".join(f',{k}:{{ad:"{js(a)}",n:"destan",kol:"{js(KOL)}",alt:"{js(al)}",mdl:"{m}",bic:"karambit",m:.5,p:.4,o:4,a:0}}' for k, (a, m, al) in BICAK.items())
+    kayit += "".join(f',{k}:{{ad:"{js(a)}",n:"destan",kol:"{js(kl)}",alt:"{js(al)}",mdl:"{m}",bic:"karambit",m:.5,p:.4,o:4,a:0}}' for k, (a, m, al, kl) in BICAK.items())
     metin = metin[:son] + IZ + kayit + metin[son:]
     g = tek(r'a_yakut:\{fx:"[\w]+"\}', metin, ad + " görünür liste")
     metin = metin[: g.end()] + "".join(f',{k}:{{fx:"f_{k}"}}' for k in SKIN) + "".join(f",{k}:{{}}" for k in BICAK) + metin[g.end():]
@@ -85,8 +86,8 @@ def main():
         sys.exit("kagit_yama HATA: önce efsun_yama.py")
     so, si = ortak(so, "oyun.js"), ortak(si, "isci.js")
     # modeller
-    m = tek(r'"sg553_ruhejder","bicak",', so, "yükleme listesi")
-    i0 = m.start() + len('"sg553_ruhejder",')
+    m = tek(r'"bicak","b_karambit",', so, "yükleme listesi")
+    i0 = m.start()
     so = so[:i0] + "".join(f'"{v[2]}",' for v in SKIN.values()) + so[i0:]
     m = tek(r'"b_karambit_yeni","b_kelebek"', so, "bıçak yükleme listesi")
     so = so[: m.start()] + '"b_karambit_yeni",' + "".join(f'"{v[1]}",' for v in BICAK.values()) + '"b_kelebek"' + so[m.end():]
@@ -111,8 +112,8 @@ def main():
     np_ = tek(r'([\w$]+)=\{efsun:\["canta"', so, "kasa görünüm tablosu")
     i0 = np_.start() + len(np_.group(1)) + 2
     so = so[:i0] + 'kagit:["sandik","#e8e0cc"],' + so[i0:]
-    rs = tek(r',82:""\}', so, "efekt gölgelendirici sözlüğü")
-    so = so[: rs.start() + 6] + "".join(f',{n}:""' for n in EF) + so[rs.start() + 6:]
+    rs = tek(r',82:""(,\d+:"")*\}', so, "efekt gölgelendirici sözlüğü")
+    so = so[: rs.end() - 1] + "".join(f',{n}:""' for n in EF) + so[rs.end() - 1:]
     h = tek(r'82:\{ad:"ruhejder",', so, "simge tablosu")
     hs = so.index("'}", h.start())
     q = "'"
