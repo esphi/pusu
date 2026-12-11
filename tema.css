@@ -14,8 +14,8 @@ body.tema.tm-perde #menu .ub nav .akis-cizgi{opacity:0!important}
 body.tema #menu .ub nav button.tm-on{color:#fff;position:relative}
 body.tema #menu .ub nav button.tm-on svg{color:var(--tm-k);filter:drop-shadow(0 0 8px rgba(245,158,27,.55))}
 body.tema #menu .ub nav button.tm-on::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:3px;border-radius:3px;background:var(--tm-k);box-shadow:0 0 12px rgba(245,158,27,.8)}
-body.tema .perde{top:var(--tmUb)!important;background:radial-gradient(120% 90% at 50% 0%,#1b130c 0%,var(--tm-zm) 62%)!important;backdrop-filter:none!important}
-body.tema .perde::after{content:"";position:fixed;inset:var(--tmUb) 0 0;pointer-events:none;background:radial-gradient(2px 2px at 12% 78%,rgba(255,170,60,.55),transparent 60%),radial-gradient(1.5px 1.5px at 84% 66%,rgba(255,170,60,.45),transparent 60%),radial-gradient(2px 2px at 62% 92%,rgba(255,150,40,.5),transparent 60%),radial-gradient(1.5px 1.5px at 33% 58%,rgba(255,170,60,.35),transparent 60%),radial-gradient(60% 40% at 50% 110%,rgba(224,122,12,.10),transparent 70%);z-index:0}
+body.tema:not(.tm-mac) .perde{top:var(--tmUb)!important;background:radial-gradient(120% 90% at 50% 0%,#1b130c 0%,var(--tm-zm) 62%)!important;backdrop-filter:none!important}
+body.tema:not(.tm-mac) .perde::after{content:"";position:fixed;inset:var(--tmUb) 0 0;pointer-events:none;background:radial-gradient(2px 2px at 12% 78%,rgba(255,170,60,.55),transparent 60%),radial-gradient(1.5px 1.5px at 84% 66%,rgba(255,170,60,.45),transparent 60%),radial-gradient(2px 2px at 62% 92%,rgba(255,150,40,.5),transparent 60%),radial-gradient(1.5px 1.5px at 33% 58%,rgba(255,170,60,.35),transparent 60%),radial-gradient(60% 40% at 50% 110%,rgba(224,122,12,.10),transparent 70%);z-index:0}
 body.tema .perde>*{position:relative;z-index:1}
 
 /* başlıklar */
@@ -197,7 +197,7 @@ body.tema .ayK footer.ayB{border-top:1px solid var(--tm-cz)!important;background
 
 /* ---------- envanter: kaydırınca dar mod (tema.js body.tm-dar) ---------- */
 body.tema #menu .ub{transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .3s}
-body.tema .perde{transition:top .38s cubic-bezier(.22,1,.36,1)}
+body.tema:not(.tm-mac) .perde{transition:top .38s cubic-bezier(.22,1,.36,1)}
 body.tema .tm-bant{transition:height .38s cubic-bezier(.22,1,.36,1),opacity .25s,border-color .3s}
 body.tema.tm-dar #menu .ub{transform:translateY(-100%);opacity:0;pointer-events:none}
 body.tema.tm-dar #envanter.perde{top:0!important}
@@ -207,3 +207,19 @@ body.tema.tm-dar #envanter .ev>header #evL{display:flex!important;align-items:ce
 body.tema.tm-dar #envanter .ev>header #pul{display:inline-flex!important;align-items:center;margin-left:auto;font:700 20px/1 BarlowC,sans-serif;color:var(--tm-k2)}
 @media (prefers-reduced-motion:reduce){body.tema #menu .ub,body.tema .perde,body.tema .tm-bant{transition:none}}
 body.tema #envanter main.kasaM .kmU{background:#120d09!important;margin:0 -40px;padding:12px 40px 14px!important;top:0!important;z-index:3;box-shadow:0 12px 18px -6px rgba(0,0,0,.6)}
+
+/* ---------- maç içi (tema.js body.tm-mac): ESC menüsü ve Ayarlar soldan kayan panel, oyun arkada görünür ---------- */
+@keyframes tmSol{from{transform:translateX(-104%)}to{transform:none}}
+@keyframes tmKarart{from{opacity:0}to{opacity:1}}
+body.tema.tm-mac .perde.p-dur,body.tema.tm-mac .perde.p-ayar{top:0!important;padding:0!important;justify-content:flex-start!important;align-items:stretch!important;background:linear-gradient(90deg,rgba(8,6,4,.78) 0%,rgba(8,6,4,.45) 38%,rgba(8,6,4,.08) 75%,transparent)!important;backdrop-filter:none!important;animation:tmKarart .25s ease both!important}
+body.tema.tm-mac .perde.p-dur>.drK{margin:0!important;height:100%;width:340px;box-sizing:border-box;padding:56px 30px 30px!important;display:flex;flex-direction:column;gap:9px;background:linear-gradient(180deg,rgba(22,17,12,.97),rgba(12,9,7,.97))!important;border:0!important;border-right:1px solid rgba(245,158,27,.35)!important;border-radius:0!important;box-shadow:8px 0 40px rgba(0,0,0,.55),1px 0 0 rgba(245,158,27,.15);animation:tmSol .34s cubic-bezier(.22,1,.36,1) both!important}
+body.tema.tm-mac .perde.p-dur>.drK h2{font:800 italic 40px/1 BarlowC,sans-serif!important;text-transform:uppercase;color:#fff;margin:0!important}
+body.tema.tm-mac .perde.p-dur>.drK .sl{margin:4px 0 18px!important;color:var(--tm-sl)}
+body.tema.tm-mac .perde.p-dur>.drK .bt{justify-content:flex-start;min-height:46px;font:700 18px/1 BarlowC,sans-serif;border-radius:10px;border-color:var(--tm-cz);background:linear-gradient(180deg,#221b14,#17120d);color:#f3eee6;transition:border-color .2s,translate .2s,background .2s}
+body.tema.tm-mac .perde.p-dur>.drK .bt:hover{border-color:var(--tm-czK);translate:4px 0}
+body.tema.tm-mac .perde.p-dur>.drK .bt.vrg{min-height:56px;font:800 italic 24px/1 BarlowC,sans-serif;background:linear-gradient(180deg,var(--tm-k2),var(--tm-k) 55%,var(--tm-k3));color:#1a1005;border-color:var(--tm-k2);box-shadow:0 6px 24px rgba(245,158,27,.3)}
+body.tema.tm-mac .perde.p-dur>.drK #ay2{border-color:var(--tm-czK)}
+body.tema.tm-mac .perde.p-dur>.drK .bt.teh{margin-top:auto;color:#f0a293;border-color:rgba(216,96,74,.45);background:rgba(216,96,74,.08)}
+body.tema.tm-mac .perde.p-ayar>.ayK{margin:0!important;width:min(900px,64vw)!important;height:100%!important;max-width:none;display:grid!important;grid-template-columns:200px 1fr!important;gap:0!important;background:linear-gradient(180deg,rgba(22,17,12,.97),rgba(12,9,7,.97))!important;border:0!important;border-right:1px solid rgba(245,158,27,.35)!important;border-radius:0!important;box-shadow:8px 0 40px rgba(0,0,0,.55);animation:tmSol .34s cubic-bezier(.22,1,.36,1) both!important;overflow:hidden!important}
+body.tema.tm-mac .perde.p-ayar>.ayK>nav{border:0!important;border-right:1px solid var(--tm-cz)!important;border-radius:0!important;padding:40px 10px 18px!important;background:rgba(0,0,0,.22)!important}
+body.tema.tm-mac .perde.p-ayar>.ayK>section{border:0!important;border-radius:0!important;background:transparent!important}

@@ -205,7 +205,7 @@ var PUSU_MS = (() => {
       const S = o.mx;
       if (!S || !PUSU_MODLAR[M(o)] || !o.raundNo || now() - (o.macBas || 0) < 2) return;
       setTimeout(() => {
-        yolla(p, { adlar: ADLAR[M(o)] || null, isaret: S.isaret, esya: S.esya, bolge: S.bolge || [], bayrak: S.bayrakL || [], dg: o.ayar.dg, skor: o.skor });
+        yolla(p, { adlar: ADLAR[M(o)] || null, isaret: S.isaret, esya: S.esya, bolge: S.bolge || [], bayrak: S.bayrakL || [], dg: o.ayar.dg, skor: o.skor, alisYok: PUSU_MS.alisYok(o) ? 1 : 0 });
         M(o) === "kedi" && yolla(p, { karanlik: 1, fener: p.takim === "k" ? 1 : 0 });
       }, 400);
     },
@@ -292,6 +292,7 @@ var PUSU_MS = (() => {
       if (m === "bayrak") bayrakL(o);
       if (m === "kumar") (o.lobi(), siraKur(o));
       bildir(o);
+      yay(o, { alisYok: PUSU_MS.alisYok(o) ? 1 : 0 }); // istemci satın alma menüsünü açmasın
       // roller + başlık
       const R = (p, r) => rol(p, r);
       for (const p of L) {

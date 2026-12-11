@@ -248,6 +248,13 @@ var PUSU_MOD = (() => {
   };
 
   return {
+    // otomatik silah veren modlarda satın alma menüsü açılmasın (sunucudaki alisYok ile aynı kural; Çark'ta raunda göre sunucu söyler)
+    alisYok() {
+      if (!icinde()) return false;
+      const m = K.A.mod;
+      if (!PUSU_MODLAR[m] || ["vip", "kral", "tepe", "bayrak"].includes(m)) return false;
+      return m === "cark" ? !!S.alisYok : true;
+    },
     // sıradaki skinli silahları arka planda indir + hazırla (kendi silahım öncelikli)
     onYukle(L) {
       const A = K.A, ben = [], diger = [];
@@ -271,6 +278,7 @@ var PUSU_MOD = (() => {
       a.esya && (S.esya = a.esya);
       a.bolge && (S.bolge = a.bolge);
       a.bayrak && (S.bayrak = a.bayrak);
+      "alisYok" in a && (S.alisYok = a.alisYok);
       "karanlik" in a && (S.karanlik = a.karanlik);
       "fener" in a && (S.fener = a.fener);
       "kor" in a && (S.korBit = sn() + a.kor);

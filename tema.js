@@ -45,6 +45,17 @@ function navIsle(p) {
   B.classList.toggle("tm-perde", !!hedef);
 }
 
+// Takılı skinlerin modellerini arka planda önceden indir (satın alınca / önizlemede beklemesin; sw.js önbelleğe alır).
+// Model adı skin tablosundaki mdl alanından (PUSU.KAP[skin].mdl → model/<mdl>.glb); mdl'siz skinler shader, indirilecek bir şey yok.
+let yukKap = "";
+function onYukle() {
+  const kap = window.PUSU?.kap, T = window.PUSU?.KAP; if (!kap || !T) return;
+  const j = JSON.stringify(kap); if (j === yukKap) return; yukKap = j;
+  const L = [...new Set(Object.values(kap).flatMap((k) => (typeof k === "string" && T[k]?.mdl ? [`model/${T[k].mdl}.glb`] : [])))];
+  const sira = L.slice(); const git = () => { const u = sira.shift(); if (!u) return; fetch(u, { priority: "low" }).then((r) => r.ok && r.arrayBuffer()).catch(() => {}).finally(() => setTimeout(git, 150)); };
+  setTimeout(git, 3000);
+}
+
 // Oyna sayfası başlığı: "— ÖZEL OYUN —" + büyük eğik başlık + alt yazı
 function oynaUst() {
   const L = document.querySelector("#menu.p-oyna .oyL"); if (!L || L.querySelector(":scope > .tm-ust")) return;
@@ -54,7 +65,7 @@ function oynaUst() {
 }
 
 let bekle = false;
-const tara = () => { bekle = false; ubBoy(); navIsle(acikPerde()); oynaUst(); };
+const tara = () => { bekle = false; ubBoy(); B.classList.toggle("tm-mac", gorunur(document.querySelector("#hud"))); navIsle(acikPerde()); oynaUst(); onYukle(); };
 new MutationObserver(() => { if (!bekle) { bekle = true; requestAnimationFrame(tara); } })
   .observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "hidden", "style"] });
 addEventListener("resize", ubBoy);
