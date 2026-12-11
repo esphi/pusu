@@ -71,6 +71,8 @@ oy.write_text(s, encoding="utf-8", newline="\n")
 # menü kartı stili (index.html'e bir kez)
 ix = KOK / "index.html"
 h = ix.read_text(encoding="utf-8")
+if "tema.css" not in h:  # menü teması (2026-12-11) en sonda yüklenmeli
+    h = h.replace("</head>", '<link rel="stylesheet" href="tema.css?v=1"></head>', 1)
 if "sehir/menu.css" not in h:
     h = h.replace("</head>", '<link rel="stylesheet" href="sehir/menu.css?v=1"></head>', 1)
     ix.write_text(h, encoding="utf-8", newline="\n")

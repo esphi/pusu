@@ -150,3 +150,6 @@ new MutationObserver(() => {
   if (imza && imza !== envMain) { envMain = imza; e.classList.remove("akis-sekme"); void e.offsetWidth; e.classList.add("akis-sekme"); clearTimeout(e._sz); e._sz = setTimeout(() => e.classList.remove("akis-sekme"), 700); }
 }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
 window.PUSU_AKIS = { ses };
+
+// menü teması (tema.js): üst menü her sayfada, görselli başlık bantları
+import("./tema.js" + new URL(import.meta.url).search).catch(() => {});

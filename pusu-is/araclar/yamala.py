@@ -15,7 +15,7 @@ for b in ["bomba_yama.py", "karambit_yama.py", "yukleme_yama.py", "skin_yama.py"
 import re, time
 _s = time.strftime("%Y%m%d%H%M")
 _ix = KOK / "index.html"
-_ix.write_text(re.sub(r"((?:oyun|giris|akici)\.(?:js|css)\?v=)\d+", lambda m: m.group(1) + _s, _ix.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+_ix.write_text(re.sub(r"((?:oyun|giris|akici|tema)\.(?:js|css)\?v=)\d+", lambda m: m.group(1) + _s, _ix.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
 _oy = KOK / "oyun.js"
 _oy.write_text(re.sub(r"(isci\.js\?v=)\d+", lambda m: m.group(1) + _s, _oy.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
 print("yamala: sürüm", _s)
