@@ -80,3 +80,22 @@ document.addEventListener("click", (e) => {
     const k = p.querySelector("#envKp, #kpt, .ayKp"); if (k) k.click();
   }
 }, true);
+
+// Üst çubuktaki pul canlı (Ömer 2026-12-12: "kasa açtıktan sonra çık gir yapmadan yenilenmiyor").
+// Oyun .ubP'yi yalnız menüyü yeniden çizince yazıyor; depo (PUSU.DEPO.depo()) her işlemde anında değişiyor → oradan oku, akarak güncelle.
+let pulGos = null, pulAkis = 0;
+setInterval(() => {
+  const b = document.querySelector("#menu .ubP b"), p = window.PUSU?.DEPO?.depo?.()?.pul;
+  if (!b || typeof p !== "number") return;
+  const ekran = +b.textContent.replace(/[^\d]/g, "") || 0;
+  if (pulAkis) return;
+  if (ekran === p) { pulGos = p; return; }
+  const eski = pulGos ?? ekran, t0 = performance.now(), sure = 650, el = b.closest(".ubP");
+  pulAkis = 1; el?.classList.add("akis-pul");
+  const adim = (t) => {
+    const q = Math.min(1, (t - t0) / sure), e = 1 - Math.pow(1 - q, 4), bb = document.querySelector("#menu .ubP b");
+    if (bb) bb.textContent = Math.round(eski + (p - eski) * e).toLocaleString("tr-TR");
+    if (q < 1) requestAnimationFrame(adim); else { pulAkis = 0; pulGos = p; setTimeout(() => el?.classList.remove("akis-pul"), 300); }
+  };
+  requestAnimationFrame(adim);
+}, 250);
