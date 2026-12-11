@@ -3,6 +3,8 @@
 import AYAR from "./hesap_ayar.js";
 
 const OYUN = window.PUSU_OYUN || "oyun.js";
+// Önbellek (sw.js): modeller/dokular/sesler bir kez iner, sonraki açılışlarda diskten gelir. Testlerde (PUSU_TEST) kapalı.
+if ("serviceWorker" in navigator && !window.PUSU_TEST && /^https?:$/.test(location.protocol)) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 const SB_CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
 const HESAP_ACIK = !!(AYAR.url && AYAR.anahtar);
 const ls = {

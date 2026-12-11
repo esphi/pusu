@@ -82,3 +82,15 @@ document.addEventListener("click", (e) => {
     const k = p.querySelector("#envKp, #kpt, .ayKp"); if (k) k.click();
   }
 }, true);
+
+// Envanter'de aşağı kaydırınca: üst menü + görselli bant kalkar, alt sekme çubuğu (logo + sekmeler + pul) en üste çıkar.
+// En üste dönünce (ya da yukarı tekerlek) geri gelir. (Ömer 2026-12-11: "kasalara girince genel/depom kısmı altta kalıyor")
+let dar = false;
+const darYap = (v) => { if (v === dar) return; dar = v; B.classList.toggle("tm-dar", v); };
+const kaydiran = (el) => { for (let x = el; x && x.id !== "envanter"; x = x.parentElement) { const o = getComputedStyle(x).overflowY; if ((o === "auto" || o === "scroll") && x.scrollHeight > x.clientHeight + 4) return x; } return null; };
+document.addEventListener("scroll", (e) => { const t = e.target; if (t instanceof Element && t.closest("#envanter")) darYap(t.scrollTop > 24); }, true);
+addEventListener("wheel", (e) => {
+  if (!e.target.closest?.("#envanter")) return;
+  if (e.deltaY > 0) darYap(true); else { const k = kaydiran(e.target); if (!k || k.scrollTop <= 0) darYap(false); }
+}, { passive: true });
+new MutationObserver(() => { if (dar && !gorunur(document.querySelector("#envanter"))) darYap(false); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });

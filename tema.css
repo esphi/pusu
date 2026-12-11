@@ -73,7 +73,7 @@ body.tema #envanter .sk small,body.tema #envanter .og small{color:var(--tm-k2)!i
 body.tema #envanter main.genel{padding:6px 40px 30px!important;overflow:auto!important}
 
 /* kasalar */
-body.tema #envanter main.kasaM{padding:6px 40px 30px!important}
+body.tema #envanter main.kasaM{padding:0 40px 30px!important}
 body.tema #envanter main.kasaM .kmU{padding:0 0 18px}
 body.tema #envanter .kmG,body.tema #envanter #gunK{min-height:50px!important;padding:0 26px!important;font:800 20px/1 BarlowC,sans-serif!important;border-radius:10px!important;background:linear-gradient(180deg,var(--tm-k2),var(--tm-k) 55%,var(--tm-k3))!important;color:#1a1005!important;border:0!important;box-shadow:0 6px 26px rgba(245,158,27,.35),inset 0 1px 0 rgba(255,255,255,.45)!important;margin-left:auto}
 body.tema #envanter main.kasaM .kmL>button{height:226px!important;padding:16px!important}
@@ -194,3 +194,16 @@ body.tema .ayK input[type=range]{accent-color:var(--tm-k)}
 body.tema .ayK footer.ayB{border-top:1px solid var(--tm-cz)!important;background:rgba(0,0,0,.2)!important}
 
 @media (prefers-reduced-motion:reduce){body.tema .tm-bant>i{animation:none}}
+
+/* ---------- envanter: kaydırınca dar mod (tema.js body.tm-dar) ---------- */
+body.tema #menu .ub{transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .3s}
+body.tema .perde{transition:top .38s cubic-bezier(.22,1,.36,1)}
+body.tema .tm-bant{transition:height .38s cubic-bezier(.22,1,.36,1),opacity .25s,border-color .3s}
+body.tema.tm-dar #menu .ub{transform:translateY(-100%);opacity:0;pointer-events:none}
+body.tema.tm-dar #envanter.perde{top:0!important}
+body.tema.tm-dar #envanter .tm-bant{height:0!important;opacity:0;border-color:transparent}
+body.tema.tm-dar #envanter .ev>header{background:linear-gradient(180deg,rgba(9,7,5,.97),rgba(9,7,5,.9))!important;border-bottom:1px solid rgba(245,158,27,.14)!important;box-shadow:0 10px 30px rgba(0,0,0,.45);gap:22px!important}
+body.tema.tm-dar #envanter .ev>header #evL{display:flex!important;align-items:center;font:800 30px/1 BarlowC,sans-serif;color:#fff;background:none;border:0;padding:0;letter-spacing:.01em;cursor:pointer}
+body.tema.tm-dar #envanter .ev>header #pul{display:inline-flex!important;align-items:center;margin-left:auto;font:700 20px/1 BarlowC,sans-serif;color:var(--tm-k2)}
+@media (prefers-reduced-motion:reduce){body.tema #menu .ub,body.tema .perde,body.tema .tm-bant{transition:none}}
+body.tema #envanter main.kasaM .kmU{background:#120d09!important;margin:0 -40px;padding:12px 40px 14px!important;top:0!important;z-index:3;box-shadow:0 12px 18px -6px rgba(0,0,0,.6)}
