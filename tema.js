@@ -3,31 +3,18 @@
 const B = document.body;
 B.classList.add("tema");
 const SURUM = new URL(import.meta.url).search;
-const bantlar = {
-  genel: ["Envanter", "Sahip olduğun tüm eşyalar burada.", "envanter"],
-  kasalar: ["Kasalar", "Eşsiz silah, skin ve kozmetiklerin kilidi burada açılır.", "kasalar"],
-  depom: ["Depom", "Tüm eşyaların, skinlerin ve kozmetiklerin burada.", "depom"],
-  karakter: ["Karakter", "Terörist ve CT ajanlarını seç.", "envanter"],
-  grafiti: ["Grafiti", "Duvarlara bırakacağın izler.", "depom"],
-  "ses lab": ["Ses Lab", "Müzik kitleri, komik sesler ve ses paketleri.", "kasalar"],
-};
 const gorunur = (e) => e && !e.hidden && getComputedStyle(e).display !== "none";
 const acikPerde = () => [...document.querySelectorAll(".perde")].find(gorunur);
 const ubBoy = () => { const u = document.querySelector("#menu .ub"); if (u) B.style.setProperty("--tmUb", u.offsetHeight + "px"); };
 
-function bant(env) {
-  const sek = env.querySelector(".ev > header nav button.on");
-  const ad = (sek?.firstChild?.textContent || sek?.textContent || "").trim().toLocaleLowerCase("tr");
-  const v = bantlar[ad];
-  let b = env.querySelector(":scope > .tm-bant");
-  if (!v) { b?.remove(); env.classList.remove("tm-bantli"); return ad; }
-  if (!b) { b = document.createElement("div"); b.className = "tm-bant"; b.innerHTML = "<i></i><div><h1></h1><p></p></div>"; env.prepend(b); }
-  if (b.dataset.ad !== ad) {
-    b.dataset.ad = ad;
-    b.querySelector("h1").textContent = v[0]; b.querySelector("p").textContent = v[1];
-    b.querySelector("i").style.backgroundImage = `url("kapak/bant_${v[2]}.webp${SURUM}")`;
-  }
-  env.classList.add("tm-bantli");
+// Envanter alt sekmesi. Kasalar üst menüden açılır: o zaman envanter sekme satırı gizlenir (tek katman menü),
+// Envanter'deyken de satırdaki "Kasalar" çipi gizlenir (üst menüde zaten var). (Ömer 2026-12-12: "her şey çok karışık")
+function sekAd(env) {
+  const nav = env.querySelector(".ev > header nav");
+  const on = nav?.querySelector("button.on");
+  const ad = (on?.firstChild?.textContent || on?.textContent || "").trim().toLocaleLowerCase("tr");
+  for (const b of nav?.querySelectorAll("button") || []) b.classList.toggle("tm-gizle", /^kasalar/i.test((b.firstChild?.textContent || b.textContent).trim()));
+  env.classList.toggle("tm-kasa", ad === "kasalar");
   return ad;
 }
 
@@ -36,7 +23,7 @@ function navIsle(p) {
   const nav = document.querySelector("#menu .ub nav"); if (!nav) return;
   let hedef = "";
   if (p) {
-    if (p.id === "envanter") hedef = bant(p) === "kasalar" ? "Kasalar" : "Envanter";
+    if (p.id === "envanter") hedef = sekAd(p) === "kasalar" ? "Kasalar" : "Envanter";
     else if (p.classList.contains("p-gor")) hedef = "Görevler";
     else if (p.classList.contains("p-ist")) hedef = "İstatistik";
     else if (p.classList.contains("p-ayar")) hedef = "Ayarlar";
@@ -93,15 +80,3 @@ document.addEventListener("click", (e) => {
     const k = p.querySelector("#envKp, #kpt, .ayKp"); if (k) k.click();
   }
 }, true);
-
-// Envanter'de aşağı kaydırınca: üst menü + görselli bant kalkar, alt sekme çubuğu (logo + sekmeler + pul) en üste çıkar.
-// En üste dönünce (ya da yukarı tekerlek) geri gelir. (Ömer 2026-12-11: "kasalara girince genel/depom kısmı altta kalıyor")
-let dar = false;
-const darYap = (v) => { if (v === dar) return; dar = v; B.classList.toggle("tm-dar", v); };
-const kaydiran = (el) => { for (let x = el; x && x.id !== "envanter"; x = x.parentElement) { const o = getComputedStyle(x).overflowY; if ((o === "auto" || o === "scroll") && x.scrollHeight > x.clientHeight + 4) return x; } return null; };
-document.addEventListener("scroll", (e) => { const t = e.target; if (t instanceof Element && t.closest("#envanter")) darYap(t.scrollTop > 24); }, true);
-addEventListener("wheel", (e) => {
-  if (!e.target.closest?.("#envanter")) return;
-  if (e.deltaY > 0) darYap(true); else { const k = kaydiran(e.target); if (!k || k.scrollTop <= 0) darYap(false); }
-}, { passive: true });
-new MutationObserver(() => { if (dar && !gorunur(document.querySelector("#envanter"))) darYap(false); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });

@@ -15,7 +15,6 @@ body.tema #menu .ub nav button.tm-on{color:#fff;position:relative}
 body.tema #menu .ub nav button.tm-on svg{color:var(--tm-k);filter:drop-shadow(0 0 8px rgba(245,158,27,.55))}
 body.tema #menu .ub nav button.tm-on::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:3px;border-radius:3px;background:var(--tm-k);box-shadow:0 0 12px rgba(245,158,27,.8)}
 body.tema:not(.tm-mac) .perde{top:var(--tmUb)!important;background:radial-gradient(120% 90% at 50% 0%,#1b130c 0%,var(--tm-zm) 62%)!important;backdrop-filter:none!important}
-body.tema:not(.tm-mac) .perde::after{content:"";position:fixed;inset:var(--tmUb) 0 0;pointer-events:none;background:radial-gradient(2px 2px at 12% 78%,rgba(255,170,60,.55),transparent 60%),radial-gradient(1.5px 1.5px at 84% 66%,rgba(255,170,60,.45),transparent 60%),radial-gradient(2px 2px at 62% 92%,rgba(255,150,40,.5),transparent 60%),radial-gradient(1.5px 1.5px at 33% 58%,rgba(255,170,60,.35),transparent 60%),radial-gradient(60% 40% at 50% 110%,rgba(224,122,12,.10),transparent 70%);z-index:0}
 body.tema .perde>*{position:relative;z-index:1}
 
 /* başlıklar */
@@ -37,15 +36,9 @@ body.tema #envanter input.gr2,body.tema #envanter select.gr2,body.tema .perde in
 /* ilerleme çubukları */
 body.tema .goK .gv>i,body.tema .baL>div>i,body.tema .goK .svK i,body.tema .gnC dd i,body.tema .gnC i{background:rgba(255,255,255,.09)!important;border-radius:4px!important;overflow:hidden}
 
-/* ---------- görselli başlık bandı ---------- */
 body.tema #envanter{flex-direction:column}
 body.tema #envanter>.ev{flex:1;min-height:0}
-body.tema .tm-bant{position:relative;flex:none;height:clamp(118px,17vh,168px);display:flex;align-items:center;padding:0 46px;overflow:hidden;border-bottom:1px solid rgba(245,158,27,.16)}
-body.tema .tm-bant>i{position:absolute;inset:0;background:center 38%/cover no-repeat;-webkit-mask:linear-gradient(90deg,transparent 0%,#000 38%,#000 85%,transparent 100%);mask:linear-gradient(90deg,transparent 0%,#000 38%,#000 85%,transparent 100%);opacity:.95;animation:tmKen 24s ease-in-out infinite alternate}
-body.tema .tm-bant::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--tm-zm) 0%,rgba(12,9,7,.86) 30%,rgba(12,9,7,.15) 62%,rgba(12,9,7,.5) 100%),linear-gradient(0deg,rgba(12,9,7,.9),transparent 45%);z-index:1}
-body.tema .tm-bant>div{position:relative;z-index:2}
-body.tema .tm-bant p{margin:8px 0 0;font:500 17px/1.3 Barlow,sans-serif;color:#d9d2c6}
-@keyframes tmKen{from{transform:scale(1.02) translateX(0)}to{transform:scale(1.08) translateX(-1.5%)}}
+body.tema .tm-bant{display:none!important}
 
 /* ---------- envanter iskeleti: alt sekmeler çip ---------- */
 body.tema #envanter .ev>header{height:auto!important;min-height:64px;padding:12px 40px!important;background:transparent!important;border-bottom:0!important;backdrop-filter:none!important}
@@ -61,7 +54,7 @@ body.tema #envanter h4{color:#c9bfb1!important;letter-spacing:.22em!important}
 body.tema #envanter h4 small{display:block;margin-top:6px;font:500 15px/1.4 Barlow,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#cfc6b8!important}
 
 /* kart ortak görünümü */
-body.tema #envanter .gnK,body.tema #envanter .og,body.tema #envanter .kmL>button,body.tema #envanter .sk,body.tema #envanter .evK>button,body.tema #envanter .svL>button{background:linear-gradient(180deg,#221b15 0%,#141009 100%)!important;border:1px solid var(--tm-cz)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 8px 20px rgba(0,0,0,.35)!important;transition:border-color .25s,box-shadow .25s,translate .25s var(--e-yay,ease)!important}
+body.tema #envanter .gnK,body.tema #envanter .og,body.tema #envanter .kmL>button,body.tema #envanter .sk,body.tema #envanter .evK>button,body.tema #envanter .svL>button{background:linear-gradient(180deg,#221b15 0%,#141009 100%)!important;border:1px solid var(--tm-cz)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 8px 20px rgba(0,0,0,.35)!important;transition:border-color .2s,transform .25s cubic-bezier(.22,1,.36,1)!important}
 body.tema #envanter .gnK:hover,body.tema #envanter .og:hover,body.tema #envanter .kmL>button:hover,body.tema #envanter .sk:hover,body.tema #envanter .evK>button:hover,body.tema #envanter .svL>button:hover{border-color:var(--tm-czK)!important;box-shadow:0 0 0 1px rgba(245,158,27,.35),0 10px 26px rgba(0,0,0,.45),0 0 18px rgba(245,158,27,.12)!important}
 body.tema #envanter .gnK.on,body.tema #envanter .sk.on,body.tema #envanter .evK>button.on,body.tema #envanter .svL>button.on{border-color:var(--tm-k)!important;box-shadow:var(--tm-gl)!important}
 body.tema #envanter .gnK{border-bottom:2px solid color-mix(in srgb,var(--r,#f59e1b) 80%,transparent)!important}
@@ -193,19 +186,7 @@ body.tema .ayK .ayF h3{font:800 italic 24px/1 BarlowC,sans-serif!important;color
 body.tema .ayK input[type=range]{accent-color:var(--tm-k)}
 body.tema .ayK footer.ayB{border-top:1px solid var(--tm-cz)!important;background:rgba(0,0,0,.2)!important}
 
-@media (prefers-reduced-motion:reduce){body.tema .tm-bant>i{animation:none}}
 
-/* ---------- envanter: kaydırınca dar mod (tema.js body.tm-dar) ---------- */
-body.tema #menu .ub{transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .3s}
-body.tema:not(.tm-mac) .perde{transition:top .38s cubic-bezier(.22,1,.36,1)}
-body.tema .tm-bant{transition:height .38s cubic-bezier(.22,1,.36,1),opacity .25s,border-color .3s}
-body.tema.tm-dar #menu .ub{transform:translateY(-100%);opacity:0;pointer-events:none}
-body.tema.tm-dar #envanter.perde{top:0!important}
-body.tema.tm-dar #envanter .tm-bant{height:0!important;opacity:0;border-color:transparent}
-body.tema.tm-dar #envanter .ev>header{background:linear-gradient(180deg,rgba(9,7,5,.97),rgba(9,7,5,.9))!important;border-bottom:1px solid rgba(245,158,27,.14)!important;box-shadow:0 10px 30px rgba(0,0,0,.45);gap:22px!important}
-body.tema.tm-dar #envanter .ev>header #evL{display:flex!important;align-items:center;font:800 30px/1 BarlowC,sans-serif;color:#fff;background:none;border:0;padding:0;letter-spacing:.01em;cursor:pointer}
-body.tema.tm-dar #envanter .ev>header #pul{display:inline-flex!important;align-items:center;margin-left:auto;font:700 20px/1 BarlowC,sans-serif;color:var(--tm-k2)}
-@media (prefers-reduced-motion:reduce){body.tema #menu .ub,body.tema .perde,body.tema .tm-bant{transition:none}}
 body.tema #envanter main.kasaM .kmU{background:#120d09!important;margin:0 -40px;padding:12px 40px 14px!important;top:0!important;z-index:3;box-shadow:0 12px 18px -6px rgba(0,0,0,.6)}
 
 /* ---------- maç içi (tema.js body.tm-mac): ESC menüsü ve Ayarlar soldan kayan panel, oyun arkada görünür ---------- */
@@ -223,3 +204,24 @@ body.tema.tm-mac .perde.p-dur>.drK .bt.teh{margin-top:auto;color:#f0a293;border-
 body.tema.tm-mac .perde.p-ayar>.ayK{margin:0!important;width:min(900px,64vw)!important;height:100%!important;max-width:none;display:grid!important;grid-template-columns:200px 1fr!important;gap:0!important;background:linear-gradient(180deg,rgba(22,17,12,.97),rgba(12,9,7,.97))!important;border:0!important;border-right:1px solid rgba(245,158,27,.35)!important;border-radius:0!important;box-shadow:8px 0 40px rgba(0,0,0,.55);animation:tmSol .34s cubic-bezier(.22,1,.36,1) both!important;overflow:hidden!important}
 body.tema.tm-mac .perde.p-ayar>.ayK>nav{border:0!important;border-right:1px solid var(--tm-cz)!important;border-radius:0!important;padding:40px 10px 18px!important;background:rgba(0,0,0,.22)!important}
 body.tema.tm-mac .perde.p-ayar>.ayK>section{border:0!important;border-radius:0!important;background:transparent!important}
+
+/* ---------- düzen + akıcılık (2026-12-12): tek katman menü, kaydırınca hiçbir şey yer değiştirmez ---------- */
+body.tema #envanter .ev>header nav button.tm-gizle{display:none!important}
+body.tema #envanter.tm-kasa .ev>header{display:none!important}
+body.tema #envanter .ev>header{padding:14px 40px 10px!important}
+body.tema #envanter main,body.tema .goG>section.kay,body.tema .isK>.kay,body.tema .ayK>section,body.tema #envanter .svL,body.tema #envanter aside.svG{overscroll-behavior:contain;scrollbar-gutter:stable;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+body.tema #envanter main.kasaM .kmU{position:sticky}
+body.tema #envanter .gnK:hover,body.tema #envanter .og:hover,body.tema #envanter .kmL>button:hover,body.tema #envanter .sk:hover,body.tema #envanter .evK>button:hover{transform:translateY(-3px)}
+body.tema #envanter .gnK:active,body.tema #envanter .og:active,body.tema #envanter .kmL>button:active,body.tema #envanter .sk:active,body.tema #envanter .evK>button:active,body.tema #envanter .svL>button:active,body.tema .oyM button:active{transform:scale(.97);transition-duration:.08s!important}
+@keyframes tmGir{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body.tema:not(.tm-mac) .perde{animation:tmGir .26s cubic-bezier(.22,1,.36,1) both}
+body.tema #envanter main{animation:tmGir .24s cubic-bezier(.22,1,.36,1) both}
+body.tema *::-webkit-scrollbar{width:8px;height:8px}
+body.tema *::-webkit-scrollbar-thumb{background:rgba(255,196,120,.16);border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+body.tema *::-webkit-scrollbar-thumb:hover{background-color:rgba(245,158,27,.45)}
+body.tema *::-webkit-scrollbar-track{background:transparent}
+@media (prefers-reduced-motion:reduce){body.tema .perde,body.tema #envanter main{animation:none}}
+body.tema #envanter .ev,body.tema #envanter main,body.tema #envanter main.kart>*{background-color:transparent!important}
+body.tema #envanter main.kart .dpL,body.tema #envanter main.kart .dpG{background:transparent!important;border-color:var(--tm-cz)!important}
+body.tema .goK>header #kpt,body.tema .isK>header #kpt{display:none!important}
+body.tema #envanter{background:radial-gradient(120% 90% at 50% 0%,#1b130c 0%,var(--tm-zm) 62%)!important}
