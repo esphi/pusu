@@ -1,0 +1,24 @@
+# Supabase ücretsiz planı 7 gün istek gelmezse projeyi duraklatıyor.
+# Bu iş 3 günde bir hesap tablosuna küçük bir okuma isteği atarak projeyi uyanık tutar.
+name: Supabase uyanık tut
+on:
+  schedule:
+    - cron: "17 6 */3 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: hesap_ayar.js
+          sparse-checkout-cone-mode: false
+      - name: Ping
+        run: |
+          URL=$(grep -E '^\s*url:' hesap_ayar.js | grep -oE 'https://[a-z0-9]+\.supabase\.co')
+          KEY=$(grep -oE 'eyJ[A-Za-z0-9_.-]+' hesap_ayar.js)
+          kod=$(curl -s -o /dev/null -w '%{http_code}' "$URL/rest/v1/profiller?select=id&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
+          echo "HTTP $kod"
+          test "$kod" -lt 500 -a "$kod" -ge 200
