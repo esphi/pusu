@@ -14,8 +14,14 @@ for b in ["bomba_yama.py", "karambit_yama.py", "yukleme_yama.py", "skin_yama.py"
 # önbellek: her tam yamada oyun.js/isci.js sürümü zaman damgası (taban sürümü aynı kalıyor, tarayıcı eskiyi getirmesin)
 import re, time
 _s = time.strftime("%Y%m%d%H%M")
-_ix = KOK / "index.html"
-_ix.write_text(re.sub(r"((?:oyun|giris|akici|tema)\.(?:js|css)\?v=)\d+", lambda m: m.group(1) + _s, _ix.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
-_oy = KOK / "oyun.js"
-_oy.write_text(re.sub(r"(isci\.js\?v=)\d+", lambda m: m.group(1) + _s, _oy.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+
+def damgala(dosya, kaynak):
+    p = KOK / dosya
+    # Yeni taban sürümsüz geliyor. Hem ilk yüklemeyi hem Worker yedeğini güncelle.
+    desen = rf'("{kaynak})(?:\?v=\d+)?(?=")'
+    metin = re.sub(desen, lambda m: m[1] + "?v=" + _s, p.read_text(encoding="utf-8"))
+    p.write_text(metin, encoding="utf-8", newline="\n")
+
+damgala("index.html", r"(?:oyun|giris|akici|tema|isci)\.(?:js|css)")
+damgala("oyun.js", r"isci\.js")
 print("yamala: sürüm", _s)

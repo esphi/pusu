@@ -11,9 +11,16 @@ if "/*PUSU_ALIS*/" in s:
     raise SystemExit("alis_yama: zaten uygulanmış, atlandı")
 if "alisYok()" not in s:
     raise SystemExit("alis_yama HATA: PUSU_MOD.alisYok yok (mod_yama yeni mod_istemci.js ile çalışmalı)")
-m = re.search(r'([\w$]+)=\(\)=>A\.mod!=="bicak"&&A\.mod!=="yaris"&&', s)
-if not m:
+ms = list(re.finditer(r'([\w$]+)=\(\)=>([\w$]+)\.mod!=="bicak"&&\2\.mod!=="yaris"&&', s))
+if len(ms) != 1:
     raise SystemExit("alis_yama HATA: satın alma koşulu (jw) bulunamadı")
+m = ms[0]
 s = s[:m.end()] + "!PUSU_MOD.alisYok()/*PUSU_ALIS*/&&" + s[m.end():]
+# ESC paneli ve takılı skinlerin ön yüklemesi tema.js içinde.
+akici = oy.with_name("akici.js")
+js = akici.read_text(encoding="utf-8")
+if "tema.js" not in js:
+    js += '\nimport("./tema.js" + new URL(import.meta.url).search).catch(() => {});\n'
+    akici.write_text(js, encoding="utf-8")
 oy.write_text(s, encoding="utf-8", newline="\n")
 print("alis_yama: satın alma menüsü otomatik silah veren modlarda kapalı")

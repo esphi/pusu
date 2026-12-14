@@ -37,8 +37,8 @@ s = bir(s, rf"if\(({N})\.quaternion\.copy\(({N})\.multiply\(({N})\)\),\1\.update
         r"if(\1.quaternion.copy(\2.multiply(\3)),\1.updateMatrixWorld(!0),PUSU_VUR.bas(this),!this.sl)return;", "kafa sonrası")
 
 # 3) silah konumu (sağ kol / gövde vuruşunda silah savrulur)
-s = bir(s, rf"({N})=({N})\.clone\(\)\.add\(({N})\),({N})=this\.g\.matrixWorld\.clone\(\)\.invert\(\);this\.sag\.position\.copy\(\1\)\.applyMatrix4\(\4\),this\.sag\.quaternion\.setFromRotationMatrix\(\4\)\.multiply\(({N})\)",
-        r"\1=PUSU_VUR.silah(this,\2.clone().add(\3),\5),\4=this.g.matrixWorld.clone().invert();this.sag.position.copy(\1).applyMatrix4(\4),this.sag.quaternion.setFromRotationMatrix(\4).multiply(\5)", "silah konumu")
+s = bir(s, rf"({N})=({N}\.clone\(\)\.add\({N}\))(?=,({N})=this\.g\.matrixWorld\.clone\(\)\.invert\(\),.{{0,750}}?this\.sag\.position\.copy\(\1\)\.applyMatrix4\(\3\),this\.sag\.quaternion\.setFromRotationMatrix\(\3\)\.multiply\(({N})\))",
+        r"\1=PUSU_VUR.silah(this,\2,\4)", "silah konumu")
 
 # 4) kol IK hedefi (sol el)
 s = bir(s, rf"function ({N})\(({N}),({N}),({N}),({N}),({N}),({N})\)\{{let ({N})=\2\[\"upperarm_\"\+\3\]",
@@ -65,9 +65,6 @@ s = bir(s, rf'({N})\("#antr"\)\.onclick=({N});',
 EK = (AR / "vur_ek.js").read_text(encoding="utf-8")
 s = IZ + EK + "\n" + s
 oy.write_text(s, encoding="utf-8", newline="\n")
-(KOK / "sehir").mkdir(exist_ok=True)
-(KOK / "sehir" / "vur_ek.js").write_text(EK, encoding="utf-8", newline="\n")  # Serbest Şehir aynı tepki kodunu kullanır
-
 # menü kartı stili (index.html'e bir kez)
 ix = KOK / "index.html"
 h = ix.read_text(encoding="utf-8")

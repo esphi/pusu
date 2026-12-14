@@ -10,6 +10,7 @@ Yamala zincirinin SONUNDA çalışmalı (efsun/kagit/mod yamaları kendi oran ta
 Kullanım: python araclar/sans_yama.py
 """
 import re
+from yama_esle import degistir
 from pathlib import Path
 KOK = Path(__file__).resolve().parent.parent.parent
 oy = KOK / "oyun.js"
@@ -32,21 +33,19 @@ if n_oran < 5:
     raise SystemExit(f"sans_yama HATA: oran tablosu az bulundu ({n_oran})")
 
 eski_g3 = "Math.max(0,Math.min(.88,a/ua(e)*.93))"
-if eski_g3 not in s:
-    raise SystemExit("sans_yama HATA: yükseltici şans formülü (g3) bulunamadı")
-s = s.replace(eski_g3, 'Math.max(0,Math.min(.5,a/ua(e)*.55*(e.t==="b"||e.n==="destan"||e.n==="ozel"?.45:1)))/*PUSU_SANS*/', 1)
+s = degistir(s, eski_g3, 'Math.max(0,Math.min(.5,a/ua(e)*.55*(e.t==="b"||e.n==="destan"||e.n==="ozel"?.45:1)))/*PUSU_SANS*/', {"a","ua","e"})
 
 degis = [
     ("[0,1,2,3,4].map(W=>{let re=c.L.", "[0,1,2,3,4,5,6,7,8,9].map(W=>{let re=c.L."),
     ('Ce.length===5?"":"disabled"', 'Ce.length===10?"":"disabled"'),
     ("Ce.length<5?[...Ce,re]:Ce", "Ce.length<10?[...Ce,re]:Ce"),
+    ("ni.find(V=>W[V]?.length>=5)", "ni.find(V=>W[V]?.length>=10)"),
+    ("[...Ce,...W[re]||[]].slice(0,5)", "[...Ce,...W[re]||[]].slice(0,10)"),
     ("e.length!==5||new Set(e.map(", "e.length!==10||new Set(e.map("),
     ("Ayn\\u0131 nadirlikten 5 \\xF6\\u011Fe ver", "Ayn\\u0131 nadirlikten 10 \\xF6\\u011Fe ver"),
     ("Ayn\\u0131 nadirlikten 5 \\xF6\\u011Fen yok", "Ayn\\u0131 nadirlikten 10 \\xF6\\u011Fen yok"),
 ]
 for a, b in degis:
-    if s.count(a) != 1:
-        raise SystemExit(f"sans_yama HATA: birleştirme parçası {s.count(a)} kez bulundu: {a}")
-    s = s.replace(a, b)
+    s = degistir(s, a, b, {"W","re","c","Ce","e","ni","V"})
 oy.write_text(s, encoding="utf-8", newline="\n")
 print(f"sans_yama: {n_oran} oran tablosu ölçeklendi, yükseltici ve birleştirme (10'lu) zorlaştırıldı")
